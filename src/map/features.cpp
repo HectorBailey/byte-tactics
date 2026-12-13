@@ -21,7 +21,7 @@
 
 #pragma pack(push, 1)
 
-#include "feature_records.h"
+#include "features_records.h"
 
 struct Gaf;                            // a GAF file's header
 

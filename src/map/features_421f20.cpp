@@ -3,7 +3,7 @@
 // swap (lea [edx+ebx+4] against the original's [ebx+edx+4]; docs/c2-regalloc.md,
 // "Symbol ids").
 #include <string.h>
-#include "feature_records.h"
+#include "features_records.h"
 
 #pragma pack(push, 1)
 struct Game {

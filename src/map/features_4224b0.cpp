@@ -18,7 +18,7 @@
 struct Game;
 extern Game* g_game;
 #include "../game/game.h"
-#include "feature_records.h"
+#include "features_records.h"
 
 // Thaldren's FeatureTdfParserVector, 0x10 bytes: the dummy allocator byte and
 // its pad, then the begin and end pointers. The capacity word at +0xc is not

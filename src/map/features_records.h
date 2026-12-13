@@ -17,8 +17,14 @@
 // packing, so no access changes. The other six are the same size at either
 // packing: their char arrays need no padding, and Anim's src pointer at +0x8 and
 // every pointer and int in AnimManager already land on a 4-byte boundary.
-#ifndef FEATURE_RECORDS_H
-#define FEATURE_RECORDS_H
+//
+// Keep this filename at 18 characters. The #include path length moves MSVC 5's
+// symbol counter, and features.cpp's 0x424050, 0x424840 and 0x424890 reach the
+// original register allocation at this length under both tools/check.py and
+// tools/place.py (#6393, #7654, docs/c2-regalloc.md). Renaming it moves those
+// three off the tie and changes their imul operand order.
+#ifndef FEATURES_RECORDS_H
+#define FEATURES_RECORDS_H
 
 #pragma pack(push, 1)
 
@@ -77,4 +83,4 @@ struct AnimManager {                   // the feature animation and name manager
 
 #pragma pack(pop)
 
-#endif  // FEATURE_RECORDS_H
+#endif  // FEATURES_RECORDS_H
