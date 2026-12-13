@@ -39,7 +39,7 @@ struct ShortPair_485a40 {
     short y;                           // +0x2
 };
 
-struct Entry_486360 {
+struct FeatureDef {
     char unknown_0[0xf4];
     unsigned short next;               // +0xf4
     char unknown_f6[0x100 - 0xf6];
@@ -289,7 +289,7 @@ struct Game {
     int mapWidthTiles;                 // +0x14233
     int mapHeightTiles;                // +0x14237
     char unknown_1423b[0x1426f - 0x1423b];
-    Entry_486360* features;            // +0x1426f
+    FeatureDef* features;              // +0x1426f
     unsigned short* visibilityMask;    // +0x14273
     char unknown_14277[0x1427f - 0x14277];
     unsigned char seaLevel;            // +0x1427f
