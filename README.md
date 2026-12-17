@@ -12,7 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/MDU9T5wZY">Join the Byte Tactics Discord</a>
+  <a href="https://discord.gg/ytfrJTySvb">Join the Byte Tactics Discord</a>
+</p>
+
+<p align="center">
+  Also check out <a href="https://github.com/ozgb/btm">btm</a>, a clean-room re-implementation of the Total Annihilation 3.1c engine,<br>
+  written from behavioural specs and verified with byte-matching traces, with mod support.
 </p>
 
 <p align="center">
