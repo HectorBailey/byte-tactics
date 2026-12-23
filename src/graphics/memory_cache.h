@@ -10,7 +10,7 @@
 #define MEMORY_CACHE_H
 
 struct GafFrame;
-struct Chunk_00437a30;
+struct MemCacheBlockHdr;
 struct Vec3;
 union Vec3_459200;
 struct UnitObjectState;
@@ -34,7 +34,7 @@ public:
         int base;                      // +0x04, the arena
         int* basePointer;              // +0x04
     };
-    Chunk_00437a30* cur;               // +0x08, the next chunk to hand out
+    MemCacheBlockHdr* cur;             // +0x08, the next chunk to hand out
     void* handle;                      // +0x0c
     union {
         GafFrame* image;               // +0x10, the scratch image

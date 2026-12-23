@@ -39,9 +39,10 @@ struct ShortPair_485a40 {
     short y;                           // +0x2
 };
 
-struct Entry_486360 {
+// Kept, not map/feature.h: the header moves 0x485140, 0x4851c0 and 0x485420.
+struct Feature {
     char unknown_0[0xf4];
-    unsigned short next;               // +0xf4
+    unsigned short dead;               // +0xf4
     char unknown_f6[0x100 - 0xf6];
 };
 
@@ -289,7 +290,7 @@ struct Game {
     int mapWidthTiles;                 // +0x14233
     int mapHeightTiles;                // +0x14237
     char unknown_1423b[0x1426f - 0x1423b];
-    Entry_486360* features;            // +0x1426f
+    Feature* features;                 // +0x1426f
     unsigned short* visibilityMask;    // +0x14273
     char unknown_14277[0x1427f - 0x14277];
     unsigned char seaLevel;            // +0x1427f
@@ -1014,7 +1015,7 @@ void __stdcall CreateUnitCorpse(Unit* unit, int depth, int flag)
         if (id >= 0xfffb) {
             return;
         }
-        id = g_game->features[id].next;
+        id = g_game->features[id].dead;
     }
     if (id < 0xfffb) {
         void* target = GetMapCell(unit->cell.x, unit->cell.y);

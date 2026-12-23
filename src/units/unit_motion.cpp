@@ -26,7 +26,7 @@ void* __cdecl GameAllocIgnoreTag(char* name, unsigned int size);
 
 #include "../util/fixed.h"
 
-struct Chunk_00437a30 {
+struct MemCacheBlockHdr {
     void** owner;                      // +0x0
     int size;                          // +0x4
 };
@@ -91,7 +91,7 @@ class CMemoryCache : public UnitTable {
 public:
     int cap;                           // +0x0, the arena's length
     int base;                          // +0x4, the arena
-    Chunk_00437a30* cur;               // +0x8, the next chunk to hand out
+    MemCacheBlockHdr* cur;             // +0x8, the next chunk to hand out
     void* handle;                      // +0xc
     GafFrame* image;                   // +0x10, the scratch image
 
@@ -193,7 +193,7 @@ int CMemoryCache::InitCache(unsigned int newSize)
         GameFreeThunk((int*)base);
         base = 0;
     }
-    Chunk_00437a30* chunk = (Chunk_00437a30*)GameAllocIgnoreTag("CMemoryCache CCH", newSize);
+    MemCacheBlockHdr* chunk = (MemCacheBlockHdr*)GameAllocIgnoreTag("CMemoryCache CCH", newSize);
     base = (int)chunk;
     cap = newSize;
     cur = chunk;
@@ -239,16 +239,16 @@ int CMemoryCache::AllocHandle(void** p, int need)
         *p = 0;
         return 0;
     }
-    Chunk_00437a30* start;
+    MemCacheBlockHdr* start;
     int end = base + cap;
     if ((int)cur + size > end) {
         int q = (int)cur;
-        start = (Chunk_00437a30*)base;
+        start = (MemCacheBlockHdr*)base;
         while (q < end) {
             void** owner = *(void***)q;
             if (owner != 0 && (int)*owner == q + 8)
                 *owner = 0;
-            q += ((Chunk_00437a30*)q)->size;
+            q += ((MemCacheBlockHdr*)q)->size;
             end = base + cap;
         }
     } else {
@@ -256,14 +256,14 @@ int CMemoryCache::AllocHandle(void** p, int need)
     }
     int q = (int)start;
     while (total < size) {
-        total += ((Chunk_00437a30*)q)->size;
+        total += ((MemCacheBlockHdr*)q)->size;
         void** owner = *(void***)q;
         if (owner != 0 && (int)*owner == q + 8)
             *owner = 0;
-        q += ((Chunk_00437a30*)q)->size;
+        q += ((MemCacheBlockHdr*)q)->size;
     }
     if (total - size > 8u) {
-        Chunk_00437a30* nc = (Chunk_00437a30*)((char*)start + size);
+        MemCacheBlockHdr* nc = (MemCacheBlockHdr*)((char*)start + size);
         nc->owner = 0;
         nc->size = total - size;
         cur = nc;
@@ -272,7 +272,7 @@ int CMemoryCache::AllocHandle(void** p, int need)
         int e = (int)start + total;
         if (e >= base + cap)
             e = base;
-        cur = (Chunk_00437a30*)e;
+        cur = (MemCacheBlockHdr*)e;
     }
     start->owner = p;
     start->size = size;
@@ -351,13 +351,13 @@ void CMemoryCache::FlushCache()
 // FUNCTION: 0x437c90
 void CMemoryCache::ReleaseHandle(int id)
 {
-    Chunk_00437a30* r = (Chunk_00437a30*)base;
+    MemCacheBlockHdr* r = (MemCacheBlockHdr*)base;
     for (int offset = 0; offset < cap; ) {
         offset += r->size;
         if ((int)r->owner == id) {
             r->owner = 0;
         }
-        r = (Chunk_00437a30*)((char*)r + r->size);
+        r = (MemCacheBlockHdr*)((char*)r + r->size);
     }
 }
 
